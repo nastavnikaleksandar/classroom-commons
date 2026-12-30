@@ -158,14 +158,19 @@ variable is set; otherwise it skips that step.
   conformance steps, contest assets and known limitations. A static release-candidate archive is
   stored under `_backups/`; it excludes local backups, dependencies and the QA-only interop page.
   The source code is published in the public GitHub repository `nastavnikaleksandar/classroom-commons`; the live GitHub Pages site is https://nastavnikaleksandar.github.io/classroom-commons/. Contest submission has not been performed.
-- Two-origin peer interoperability smoke test: **PASS** in Chrome 159 using temporary loopback
-  sites (`127.0.0.1:8084` caller and `127.0.0.1:8083` peer). The caller displayed the peer origin
-  and request, required one-time visitor consent, and then fetched the peer manifest and network
-  over CORS without sending cookies or an Authorization header. The remote `peer_agent` returned
-  `PEER_NETWORK_EXECUTED`; trace evidence confirms both caller and peer used the caller-selected
-  local `qwen3.5:2b-12k-2048` router (`127.0.0.1:11434`, `verifiedReal: true`). No lesson draft was
-  changed. This validates local two-origin interoperability, not a public third-party deployment.
-- **Not yet verified:** interoperability with an independently deployed third-party peer. The two-origin smoke test used temporary local sites and an isolated browser profile; public HTTPS hosting is live, but that is not a substitute for an independent peer test.
+- Two-origin peer interoperability smoke test: **PASS** in Chrome using temporary loopback
+  sites. The caller required consent, fetched the peer manifest/network over CORS and verified that
+  the peer inherited the caller-selected local Ollama router. No lesson draft was changed.
+- Independent public peer interoperability: **PASS** on 30 December 2026. A Playwright Chromium
+  session loaded the live MoveCo Express network from the separate origin
+  `https://gpaschercher-sudo.github.io/moveco-agentic-peer/moveco_dispatch`. A declined consent
+  blocked contact; after explicit test consent, Classroom Commons fetched the peer manifest and
+  network and executed `moveco_assistant`. The response identified its source as
+  `gpaschercher-sudo.github.io / moveco_dispatch / moveco_assistant`. The peer inherited the
+  caller-selected local Ollama router (`http://127.0.0.1:11434/v1`); no API key was sent to the
+  peer origin. The request was informational only and did not hold or change a booking. No browser
+  console or JavaScript errors occurred. This verifies a real cross-origin public peer call, not
+  independent third-party certification of the whole ecosystem.
 
 ## Deploy (free)
 
