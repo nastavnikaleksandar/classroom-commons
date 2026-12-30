@@ -19,7 +19,7 @@ Status as of **30 December 2026**: the project is publicly published in the GitH
 - The official Stage 1 checker was run against the public HTTPS site on 30 December 2026.
 - Public files check: all required manifest/network files were readable; JSON, CORS, agent declarations, tool references and secret scan passed.
 - Public scripted browser check: **PASS**. The browser loaded the published network, made the expected scripted model requests, called a site action and received its result.
-- The scripted check intentionally skipped the real-model acceptance request (**P2**). This is not a failure, but it remains to be verified with an authorized conformance key or an equivalent official real-model check.
+- The public scripted check intentionally skipped the real-model acceptance request (**P2**). Separately, the official checker v1.0.0 passed P2 against an isolated local copy configured with Groq: one real request to `api.groq.com` returned HTTP 200 using `openai/gpt-oss-120b`. This is a valid P2 result for that isolated copy, **not for the live public deployment**: the public manifest still points to Otari, and public P2 remains unverified.
 - Public HTTP 200 checks passed for the manifest, network JSON, runtime modules/bundle, well-known metadata, bridge page and site actions.
 - The public site uses HTTPS and the public manifest/network responses allow cross-origin reads.
 
@@ -56,7 +56,7 @@ The site is static and does not require a server-side build step. `.nojekyll` is
 
 ## Remaining work before contest submission
 
-1. Verify P2 with an authorized real-model conformance check; do not place any API key in the public repository or static site.
+1. Decide whether to retain Otari or deliberately change the public model-router configuration. The isolated Groq copy has passed P2; the live public manifest still uses Otari, so re-run the official real-model check against the public deployment after any approved provider change. Never place an API key in the public repository or static site.
 2. Re-run the full browser QA on the public site after the final code changes.
 3. Capture clear screenshots of the working product and its agent workflow.
 4. Prepare a demonstration video **under two minutes**, showing the project running in a browser and including the entrant's own explanation. Upload it publicly to YouTube. The rules require the entrant to explain the project; they do not state that the entrant must appear on camera. Do not use unlicensed third-party trademarks, copyrighted music or other copyrighted material.
