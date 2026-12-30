@@ -126,6 +126,18 @@ export function safetyReview(brief, plan, project) {
       else if (item.hazard) add("caution", item.label, item.hazard);
       if (item.young && age.min < 8) add("caution", item.label, item.young);
     }
+    // Deterministic small-parts screen: never rely on the language model to notice
+    // choking risks in an otherwise age-appropriate project template.
+    const smallPartIds = new Set(["coins", "clips", "gravel", "seeds", "marble"]);
+    const smallParts = project.materials.filter((id) => smallPartIds.has(id));
+    if (smallParts.length) {
+      const labels = smallParts.map((id) => MATERIALS[id].label).join(", ");
+      const ageSpecific = age.min < 8
+        ? " For ages 5–7, replace these with larger counters wherever possible and keep them under direct adult control."
+        : " Keep them under adult control during the activity.";
+      add("caution", "Small parts / choking risk",
+        `${labels}: keep all pieces away from mouths, supervise handling, and count every piece out and back in.${ageSpecific}`);
+    }
     const text = [project.title, project.summary, ...project.steps, project.expected].join("\n")
       .replace(/\b(never|do not|don't)\b[^.!?\n]*/gi, "");
     for (const [pattern, topic] of BANNED) if (pattern.test(text)) add("block", topic, "Remove this from the activity.");
