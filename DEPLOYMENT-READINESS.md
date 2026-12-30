@@ -1,8 +1,8 @@
 # Classroom Commons — deployment readiness
 
-Status: **local release candidate prepared; not publicly deployed or submitted**.
+Status: **source published to the public GitHub repository; GitHub Pages workflow prepared; live deployment awaits the one-time Pages source setting**.
 
-## Verified locally
+## Verified locally before publication
 
 - Agentic Web network build is current; `npm run validate` passes.
 - Five-agent lesson workflow and deterministic Assessment Studio action pass Chrome local-model E2E.
@@ -16,9 +16,15 @@ Status: **local release candidate prepared; not publicly deployed or submitted**
 - Peer policy is closed by default (`allowed_peers: []`); outbound peer calls require explicit visitor consent.
 - Local two-origin interoperability smoke test passed previously. Public HTTPS and a live independent third-party peer remain unverified.
 
-## Static hosting
+## Public source and hosting
 
-The site is static and requires no host-side build step. Publish the project root so these paths remain at the origin root:
+- Public source repository: https://github.com/nastavnikaleksandar/classroom-commons
+- The full 94-file source tree and generated runtime bundle are published on `main`.
+- `.github/workflows/deploy-pages.yml` prepares the static site root and deploys it with GitHub Pages Actions.
+- One-time owner setting still required: repository Settings → Pages → Build and deployment → Source → **GitHub Actions**. After that, pushes to `main` deploy automatically.
+- Expected project URL: https://nastavnikaleksandar.github.io/classroom-commons/
+
+The site is static and requires no server-side build. The workflow preserves the root paths:
 
 - `/agent-manifest.json`
 - `/classroom_commons.network.json`
@@ -27,13 +33,15 @@ The site is static and requires no host-side build step. Publish the project roo
 - `/.well-known/nsdeploy-agent.json`
 - `/bridge/action-bridge.html`
 
-For Netlify or Cloudflare Pages, retain `_headers` so manifest/network and bridge resources receive configured CORS headers. `.nojekyll` is included for GitHub Pages; verify actual response headers on the deployed URL before enabling interoperability.
+### HTTP headers and CORS
 
-## Required before public release
+GitHub Pages does not support custom response headers; its `_headers` file is not applied there. A request to a separate GitHub Pages site returned `Access-Control-Allow-Origin: *`, but the actual Classroom Commons deployment must be checked on every required endpoint before claiming interoperability. If custom header control is required, use Cloudflare Pages (free tier) or another static host that supports the existing `_headers` file.
 
-1. Create/select a public Git repository and configure its remote. This working directory currently has no Git repository or remote configured.
-2. Review public files and publish the project root to a static HTTPS host.
-3. Verify HTTPS, CORS and HTTP 200 for the paths above from an unrelated origin.
+## Required after the one-time Pages setting
+
+1. Wait for the GitHub Pages Actions run to finish successfully.
+2. Verify the home page and all required manifest/bridge URLs return HTTPS 200.
+3. Verify response content types and CORS headers from an unrelated origin.
 4. Run the official Agentic Web conformance checker against the public URL with an authorized conformance key; never commit the key or put it in the static site.
 5. Test interoperability with an independently deployed third-party peer, including consent and caller-router inheritance.
 6. Prepare contest screenshots and the required short demo video. The participant must appear on camera and speak; the video must not be AI-generated.
