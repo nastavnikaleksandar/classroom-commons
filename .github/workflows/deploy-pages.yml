@@ -1,0 +1,59 @@
+name: Deploy Classroom Commons to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          for file in *.html; do
+            [[ "$file" == "interop-test.html" ]] && continue
+            cp "$file" _site/
+          done
+          for file in *.json *.svg; do
+            cp "$file" _site/
+          done
+          cp -a assets bridge css js runtime .well-known _site/
+          cp .nojekyll _site/
+          test -s _site/index.html
+          test -s _site/agent-manifest.json
+          test -s _site/classroom_commons.network.json
+          test -s _site/agent-mcp.json
+          test -s _site/bridge/action-bridge.html
+          test -s _site/.well-known/nsdeploy.json
+          test -s _site/.well-known/nsdeploy-agent.json
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
