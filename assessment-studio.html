@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:">
+<meta name="description" content="Create editable quizzes, answer guidance, rubrics and exit tickets aligned to a lesson objective.">
+<title>Assessment Studio — Classroom Commons</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="agent-manifest" href="agent-manifest.json"><link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/app.js"></script><script type="module" src="js/assessment-studio.js"></script>
+</head>
+<body data-page="assessment-studio">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="36" height="36"><span>Classroom<br><b>Commons</b></span></a><p class="sidebar-label">WORKSPACE</p>
+<nav aria-label="Main">
+<a class="nav-link" href="index.html" data-nav="Dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+<a class="nav-link" href="lesson-creator.html" data-nav="Lesson creator"><span class="nav-icon">＋</span>Lesson creator</a>
+<a class="nav-link" href="ai-team.html" data-nav="AI agent team"><span class="nav-icon">✳</span>AI agent team</a>
+<a class="nav-link" href="my-lessons.html" data-nav="My lessons"><span class="nav-icon">▤</span>My lessons</a>
+<a class="nav-link" href="assessment-studio.html" data-nav="Assessment Studio" aria-current="page"><span class="nav-icon">✓</span>Assessment Studio</a>
+<a class="nav-link" href="stem-library.html" data-nav="STEM library"><span class="nav-icon">◫</span>STEM library</a>
+</nav><div class="sidebar-bottom"><span class="online-dot"></span><span>Local assessment tools</span><small>Free · Saved in this browser</small></div></header>
+<main id="main" tabindex="-1">
+<header class="page-heading"><p class="eyebrow">TEACHER ASSESSMENT WORKSPACE</p><h1>Assessment Studio</h1><p>Turn a lesson objective into an editable check for understanding, answer guidance, a four-level rubric and a reflective exit ticket.</p><img class="heading-art" src="assets/assessment.svg" alt="" aria-hidden="true" width="200" height="140" loading="eager">
+    </header>
+<section class="card assessment-context" aria-labelledby="assessment-context-title"><div class="assessment-context-head"><div><p class="eyebrow">LESSON CONNECTION</p><h2 id="assessment-context-title">Current lesson</h2></div><span id="assessment-context-status" class="count-pill">No lesson loaded</span></div><p id="assessment-objective" class="muted">Create or open a lesson first. Assessment items will be aligned to its learning objective.</p><div class="assessment-context-actions"><a class="button" href="lesson-creator.html">Create a lesson</a><a class="button secondary" href="my-lessons.html">Open saved lessons</a></div></section>
+<section class="card" aria-labelledby="assessment-build-title"><div class="assessment-section-head"><div><p class="eyebrow">01 · BUILD</p><h2 id="assessment-build-title">Assessment draft</h2><p class="muted">A local starter set is created from the lesson objective. Review and adapt every item before use.</p></div><span id="assessment-state" class="badge">Not created</span></div>
+<div class="assessment-toolbar"><button id="assessment-generate" type="button">Generate starter assessment</button><button id="assessment-add" type="button" class="secondary" disabled>Add question</button><button id="assessment-save" type="button" class="secondary" disabled>Save to lesson</button><button id="assessment-export" type="button" class="secondary" disabled>Export JSON</button><button id="assessment-print" type="button" class="secondary" disabled>Print / PDF</button></div>
+<p id="assessment-message" class="assessment-message" role="status" aria-live="polite"></p><div id="assessment-editor" class="assessment-editor"><div class="empty-state">Your assessment will appear here. Start with a lesson objective, then generate a draft.</div></div></section>
+<section class="assessment-notice"><strong>Teacher review required.</strong> This first version uses transparent, deterministic question starters and generic answer guidance. It does not claim subject-specific factual verification or replace professional judgement.</section>
+</main><footer><p>Classroom Commons · Assessment Studio · <a href="agent-manifest.json">Agent manifest</a></p></footer>
+</body></html>

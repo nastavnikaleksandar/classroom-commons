@@ -1,0 +1,12 @@
+Third-party components
+
+runtime/  Browser runtime copied unchanged from
+          https://github.com/cognizant-ai-labs/agentic-web (skills/agentify-website/runtime,
+          commit 4caf5d0), a modified copy of nsdeploy. Apache License 2.0, see runtime/LICENSE.txt.
+site.js, css/assistant.css, links.json, agent-manifest.json, tests/scripted_model.mjs
+          Adapted from the agentify-website skill templates in the same repository,
+          Apache License 2.0 (runtime/LICENSE.txt holds the licence text).
+
+Original activity templates and catalogue descriptions in js/data.js: CC BY 4.0.
+Linked resources are the property of their publishers, under their own terms.
+All other files: MIT, see LICENSE.

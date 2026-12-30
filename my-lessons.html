@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:">
+  <meta name="description" content="Classroom Commons: design practical, safe, low-cost STEM lessons with a team of open AI agents.">
+  <title>My lessons — Classroom Commons</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="my-lessons">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#main"><img src="favicon.svg" alt="" width="36" height="36"><span>Classroom<br><b>Commons</b></span></a>
+    <p class="sidebar-label">WORKSPACE</p>
+    <nav aria-label="Main">
+      <a class="nav-link" href="index.html" data-nav="Dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+      <a class="nav-link" href="lesson-creator.html" data-nav="Lesson creator"><span class="nav-icon">＋</span>Lesson creator</a>
+      <a class="nav-link" href="ai-team.html" data-nav="AI agent team"><span class="nav-icon">✳</span>AI agent team</a>
+      <a class="nav-link" href="my-lessons.html" data-nav="My lessons" aria-current="page"><span class="nav-icon">▤</span>My lessons</a>
+      <a class="nav-link" href="assessment-studio.html" data-nav="Assessment Studio"><span class="nav-icon">✓</span>Assessment Studio</a>
+      <a class="nav-link" href="stem-library.html" data-nav="STEM library"><span class="nav-icon">◫</span>STEM library</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="online-dot"></span><span>Local planner available</span><small>Free · No account required</small></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="page-heading">
+      <p class="eyebrow">CLASSROOM COMMONS WORKSPACE</p>
+      <h1>My Lessons</h1>
+      <p>Open saved lessons from this browser, continue editing and export your work.</p>
+    <img class="heading-art" src="assets/my-lessons.svg" alt="" aria-hidden="true" width="200" height="140" loading="eager">
+    </header>
+    
+
+    
+
+    
+
+    <section id="library" class="card" aria-labelledby="library-h">
+      <div class="library-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="library-h">My lesson library</h2><p class="muted">Saved in this browser only. Open a lesson to continue editing or export it.</p></div><span id="library-count" class="count-pill">0 lessons</span></div>
+      <div class="library-tools" role="search" aria-label="Search saved lessons">
+        <label>Search lessons<input id="lesson-search" type="search" placeholder="Search by title, topic or subject" autocomplete="off"></label>
+        <label>Sort by<select id="lesson-sort"><option value="newest">Recently saved</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></label>
+      </div>
+      <p id="library-empty" class="empty-state">No saved lessons yet. Create a lesson and choose “Save to library”.</p>
+      <p id="library-no-results" class="empty-state" hidden>No lessons match this search. Try another word.</p>
+      <ul id="library-list" aria-live="polite"></ul>
+    </section><section id="lesson" aria-labelledby="lesson-h">
+      <div class="section-head"><h2 id="lesson-h">2. Review your lesson</h2><span id="status-badge" class="badge">Draft</span></div>
+      <ol class="stages" aria-label="Agent stages">
+        <li data-stage="plan"><strong>Lesson Designer</strong><small></small></li>
+        <li data-stage="resources"><strong>Resource Finder</strong><small></small></li>
+        <li data-stage="project"><strong>STEM Project Builder</strong><small></small></li>
+        <li data-stage="safety"><strong>Safety Reviewer</strong><small></small></li>
+      </ol>
+      <p id="empty" class="card muted">Your lesson will appear here. Fill in the form above, or ask the agent team.</p>
+      <div id="lesson-body" hidden>
+        <div id="safety" class="safety" role="region" aria-label="Safety review"></div>
+        <div class="two">
+          <article id="plan" class="card"></article>
+          <article id="project" class="card"></article>
+        </div>
+        <div class="card"><h3>Free resources</h3><div id="resources" class="cards"></div></div>
+        <div class="card actions">
+          <label class="check"><input id="approve" type="checkbox"> I have reviewed this lesson and approve it for my class</label>
+          <div>
+            <button id="review-btn" type="button" class="secondary">Run safety check</button>
+            <button id="save-btn" type="button">Save to library</button>
+            <button id="undo-btn" type="button" class="secondary">Undo last change</button>
+            <button id="md-btn" type="button" class="secondary">Export Markdown</button>
+            <button id="print-btn" type="button" class="secondary">Print / PDF</button>
+            <button id="json-btn" type="button" class="secondary">Export JSON</button>
+            <button id="discard-btn" type="button" class="danger">Discard draft</button>
+          </div>
+        </div>
+      </div>
+      <p id="toast" role="status" aria-live="polite"></p>
+    </section>
+
+    
+
+    
+
+    
+  </main>
+
+  <footer>
+    <p>Classroom Commons is an open agentic website. <a href="agent-manifest.json">Agent manifest</a> · <a href="classroom_commons.network.json">Agent network</a></p>
+    <p>Safety screening is an aid, not a certification. Follow your school’s risk assessment policy.</p>
+  </footer>
+</body>
+</html>

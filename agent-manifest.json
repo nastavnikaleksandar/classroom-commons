@@ -1,0 +1,89 @@
+{
+  "brand": "Classroom Commons",
+  "networks": [
+    {
+      "name": "classroom_commons",
+      "front_man": "classroom_coordinator",
+      "hocon": "./classroom_commons.network.json",
+      "description": "Design a safe, practical, low-cost STEM lesson with a team of specialist agents.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "stem"
+      ],
+      "sample_queries": [
+        "Create a 60-minute lesson for 24 students aged 8-10 to learn how shape affects bridge strength. We have paper, tape and coins, and a $10 budget.",
+        "What free offline resources do you have for teaching computing to 8-10 year olds?",
+        "Check my current activity for safety and feasibility and explain the precautions."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No external peer origins are enabled by default. Add a partner origin to allowed_peers and its exact network URL to an agent tool only after reviewing the partner. Every remote contact still requires explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "classroom_commons",
+    "front_man": "classroom_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#175e54"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "classroom_commons",
+        "front_man": "classroom_coordinator",
+        "aliases": [
+          "classroom_commons",
+          "classroom_coordinator"
+        ],
+        "url": "classroom_commons"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_lesson",
+      "set_brief_from_request",
+      "verify_workflow",
+      "save_5e_plan",
+      "search_and_attach_resources",
+      "build_best_project",
+      "save_custom_project",
+      "review_and_save_safety",
+      "generate_assessment"
+    ]
+  },
+  "execution_limits": {
+    "message_timeout_seconds": 300,
+    "max_output_tokens": 768,
+    "temperature": 0.2
+  }
+}

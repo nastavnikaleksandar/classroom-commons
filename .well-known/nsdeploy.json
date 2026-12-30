@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "classroom_commons",
+      "front_man": "classroom_coordinator",
+      "aliases": [
+        "classroom_commons",
+        "classroom_coordinator"
+      ],
+      "url": "classroom_commons"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

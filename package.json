@@ -1,0 +1,15 @@
+{
+  "name": "classroom-commons",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "node \"$AGENTIC_WEB/skills/agentify-website/scripts/build_network.mjs\" classroom_commons.hocon --manifest agent-manifest.json",
+    "validate": "npm run build -- --check && npm test",
+    "serve": "node \"$AGENTIC_WEB/skills/agentify-website/scripts/serve_site.mjs\" . --port 8080",
+    "conformance": "node \"$AGENTIC_WEB/conformance/check_site.mjs\" http://localhost:8080/ --local-site"
+  }
+}

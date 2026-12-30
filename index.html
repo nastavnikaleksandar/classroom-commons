@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:">
+  <meta name="description" content="Classroom Commons: design practical, safe, low-cost STEM lessons with a team of open AI agents.">
+  <title>Dashboard — Classroom Commons</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body data-page="dashboard">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#main"><img src="favicon.svg" alt="" width="36" height="36"><span>Classroom<br><b>Commons</b></span></a>
+    <p class="sidebar-label">WORKSPACE</p>
+    <nav aria-label="Main">
+      <a class="nav-link" href="index.html" data-nav="Dashboard" aria-current="page"><span class="nav-icon">⌂</span>Dashboard</a>
+      <a class="nav-link" href="lesson-creator.html" data-nav="Lesson creator"><span class="nav-icon">＋</span>Lesson creator</a>
+      <a class="nav-link" href="ai-team.html" data-nav="AI agent team"><span class="nav-icon">✳</span>AI agent team</a>
+      <a class="nav-link" href="my-lessons.html" data-nav="My lessons"><span class="nav-icon">▤</span>My lessons</a>
+      <a class="nav-link" href="assessment-studio.html" data-nav="Assessment Studio"><span class="nav-icon">✓</span>Assessment Studio</a>
+      <a class="nav-link" href="stem-library.html" data-nav="STEM library"><span class="nav-icon">◫</span>STEM library</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="online-dot"></span><span>Local planner available</span><small>Free · No account required</small></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <p class="eyebrow">Open network for STEM education</p>
+      <h1>Turn what’s in your cupboard into a lesson worth remembering.</h1>
+      <p>Describe your class. Get a structured lesson, a hands-on project, free resources and a safety check — instantly with the built-in planner, or refined by four AI agents using your own model.</p>
+      <div class="hero-actions">
+        <a class="button" href="lesson-creator.html">Plan a lesson</a>
+        <button id="dashboard-ai-start" type="button" class="secondary" data-agent-check="start">Ask the AI team</button>
+      </div>
+      <span class="hero-note">Free · No account · Drafts stay in your browser</span>
+      <img class="hero-illustration" src="assets/classroom-hero.svg" alt="" aria-hidden="true" width="520" height="340" loading="eager">
+    </section>
+
+    <section id="assistant" class="assistant card dashboard-assistant" aria-labelledby="assistant-heading" hidden>
+      <div class="assistant-widget-head">
+        <div><p class="eyebrow">AI TEAM QUICK START</p><h2 id="assistant-heading">Work with the agent team</h2></div>
+        <button id="dashboard-ai-close" type="button" class="secondary">Close</button>
+      </div>
+      <p>A coordinator works with the Lesson Designer, Resource Finder, STEM Project Builder and Safety Reviewer. The team reads and updates your lesson through this site's own actions.</p>
+      <div class="prompts">
+        <button type="button" class="secondary" data-prompt="Create a 60-minute lesson for 24 students aged 8-10 to learn how shape affects bridge strength. We have paper, tape and coins, and a $10 budget.">Create a full lesson</button>
+        <button type="button" class="secondary" data-prompt="Improve my current lesson for mixed abilities, then run the safety review again.">Adapt for mixed abilities</button>
+        <button type="button" class="secondary" data-prompt="Check my current activity for safety and feasibility and explain the precautions.">Review safety</button>
+      </div>
+      <p class="assistant-note">Your messages and lesson details are sent to the AI provider you choose. Saved API keys are kept in this browser profile (not encrypted by this app) and sent only to that model router, not to peer websites. Do not enter pupils' names or personal data.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the planner.</p>
+      <section class="agent-activity" aria-labelledby="agent-activity-title">
+        <div class="agent-activity-head"><h3 id="agent-activity-title">Live agent activity</h3><span class="activity-indicator"><i></i> Event-based</span></div>
+        <p id="agent-activity-status" class="muted" role="status" aria-live="polite">Waiting for the first agent task.</p>
+        <ol id="agent-activity-list" aria-live="polite" aria-relevant="additions"></ol>
+      </section>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+      <p class="assistant-review-link"><a href="ai-team.html">Open the full AI Agent Team workspace →</a></p>
+    </section>
+
+    <section class="dashboard-links" aria-label="Workspace shortcuts">
+      <a class="workspace-tile" href="lesson-creator.html"><span class="tile-icon">＋</span><span><strong>Create a lesson</strong><small>Build a structured lesson and activity</small></span><b>→</b></a>
+      <a class="workspace-tile" href="ai-team.html"><span class="tile-icon">✳</span><span><strong>Work with AI agents</strong><small>Design, research and review together</small></span><b>→</b></a>
+      <a class="workspace-tile" href="my-lessons.html"><span class="tile-icon">▤</span><span><strong>My lessons</strong><small>Open drafts saved on this device</small></span><b>→</b></a>
+      <a class="workspace-tile" href="stem-library.html"><span class="tile-icon">◫</span><span><strong>STEM library</strong><small>Explore free resources and projects</small></span><b>→</b></a>
+    </section>
+
+    <section class="dashboard-overview" aria-labelledby="overview-title">
+      <div class="section-title-row"><div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="overview-title">A quick look at your classroom workspace</h2></div><a href="my-lessons.html" class="text-link">View all lessons →</a></div>
+      <div class="dashboard-stats" aria-live="polite">
+        <article class="stat-card"><span class="stat-icon">▤</span><div><strong id="stat-saved">—</strong><span>Saved lessons</span></div></article>
+        <article class="stat-card"><span class="stat-icon">✎</span><div><strong id="stat-draft">—</strong><span>Current draft</span></div></article>
+        <article class="stat-card"><span class="stat-icon">◫</span><div><strong id="stat-resources">—</strong><span>Free resources</span></div></article>
+      </div>
+      <div class="dashboard-lower">
+        <article class="dashboard-panel recent-panel"><div class="panel-heading"><div><h3>Recently saved</h3><p>Lessons stored in this browser</p></div><a href="my-lessons.html">Open library</a></div>
+          <p id="recent-empty" class="dashboard-empty" hidden>No saved lessons yet. Your first lesson will appear here.</p>
+          <ul id="recent-lessons" class="recent-list" aria-live="polite"></ul>
+        </article>
+        <div class="dashboard-sidepanels">
+          <article class="dashboard-panel activity-panel"><div class="panel-heading"><div><h3>Recent agent activity</h3><p>Real runtime events from this browser</p></div><a href="ai-team.html">Open agent team</a></div>
+            <p id="activity-empty" class="dashboard-empty" hidden>No agent activity yet. Run the AI Agent Team to see real events here.</p>
+            <ul id="recent-agent-activity" class="recent-list agent-recent-list" aria-live="polite"></ul>
+          </article>
+          <article class="dashboard-panel workflow-panel"><div class="panel-heading"><div><h3>How Classroom Commons works</h3><p>One teacher brief, five coordinated roles</p></div></div>
+            <ol class="workflow-list">
+              <li><span>01</span><div><strong>Set the learning goal</strong><small>Age, subject, class, materials and budget.</small></div></li>
+              <li><span>02</span><div><strong>Design the lesson</strong><small>Lesson Designer builds a timed 5E plan.</small></div></li>
+              <li><span>03</span><div><strong>Find useful resources</strong><small>Resource Finder selects relevant free links.</small></div></li>
+              <li><span>04</span><div><strong>Build a practical activity</strong><small>Project Builder adapts a hands-on task.</small></div></li>
+              <li><span>05</span><div><strong>Review safety together</strong><small>Safety Reviewer checks risks; you approve.</small></div></li>
+            </ol>
+            <p class="workflow-note"><strong>Choose your workflow:</strong> the built-in planner works without an AI key. The specialist AI team uses a model you configure in your browser.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+
+    
+
+    
+
+    
+
+    
+  </main>
+
+  <footer>
+    <p>Classroom Commons is an open agentic website. <a href="agent-manifest.json">Agent manifest</a> · <a href="classroom_commons.network.json">Agent network</a></p>
+    <p>Safety screening is an aid, not a certification. Follow your school’s risk assessment policy.</p>
+  </footer>
+</body>
+</html>

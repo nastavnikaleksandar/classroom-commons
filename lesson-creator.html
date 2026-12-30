@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:">
+  <meta name="description" content="Classroom Commons: design practical, safe, low-cost STEM lessons with a team of open AI agents.">
+  <title>Lesson creator — Classroom Commons</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="lesson-creator">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#main"><img src="favicon.svg" alt="" width="36" height="36"><span>Classroom<br><b>Commons</b></span></a>
+    <p class="sidebar-label">WORKSPACE</p>
+    <nav aria-label="Main">
+      <a class="nav-link" href="index.html" data-nav="Dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+      <a class="nav-link" href="lesson-creator.html" data-nav="Lesson creator" aria-current="page"><span class="nav-icon">＋</span>Lesson creator</a>
+      <a class="nav-link" href="ai-team.html" data-nav="AI agent team"><span class="nav-icon">✳</span>AI agent team</a>
+      <a class="nav-link" href="my-lessons.html" data-nav="My lessons"><span class="nav-icon">▤</span>My lessons</a>
+      <a class="nav-link" href="assessment-studio.html" data-nav="Assessment Studio"><span class="nav-icon">✓</span>Assessment Studio</a>
+      <a class="nav-link" href="stem-library.html" data-nav="STEM library"><span class="nav-icon">◫</span>STEM library</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="online-dot"></span><span>Local planner available</span><small>Free · No account required</small></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="page-heading">
+      <p class="eyebrow">CLASSROOM COMMONS WORKSPACE</p>
+      <h1>Lesson Creator</h1>
+      <p>Build a complete classroom-ready lesson with materials, activities and a safety review.</p>
+    <img class="heading-art" src="assets/lesson-creator.svg" alt="" aria-hidden="true" width="200" height="140" loading="eager">
+    </header>
+    
+
+    
+
+    <section id="planner" class="card" aria-labelledby="planner-h">
+      <h2 id="planner-h">1. Describe your class</h2>
+      <form id="brief-form">
+        <div class="grid">
+          <label>Age group<select id="ageGroup" name="ageGroup" required></select></label>
+          <label>Subject<select id="subject" name="subject" required></select></label>
+          <label>Students<input name="students" type="number" min="1" max="120" required></label>
+          <label>Group size<input name="groupSize" type="number" min="1" max="6" required></label>
+          <label>Lesson length (minutes)<input name="minutes" type="number" min="20" max="180" required></label>
+          <label>Extra budget (USD)<input name="budget" type="number" min="0" max="10000" step="0.5" required></label>
+        </div>
+        <label>Learning objective<textarea name="objective" rows="2" minlength="8" maxlength="300" required placeholder="e.g. Students explain how shape affects the strength of a structure"></textarea></label>
+        <fieldset><legend>Materials you already have</legend><div id="materials" class="chips"></div></fieldset>
+        <button type="submit">Build lesson with built-in planner</button>
+        <p class="muted">Rule-based and instant, with no AI. To have agents write and refine it, use the Agent team.</p>
+      </form>
+    </section>
+
+    <section id="lesson" aria-labelledby="lesson-h">
+      <div class="section-head"><h2 id="lesson-h">2. Review your lesson</h2><span id="status-badge" class="badge">Draft</span></div>
+      <ol class="stages" aria-label="Agent stages">
+        <li data-stage="plan"><strong>Lesson Designer</strong><small></small></li>
+        <li data-stage="resources"><strong>Resource Finder</strong><small></small></li>
+        <li data-stage="project"><strong>STEM Project Builder</strong><small></small></li>
+        <li data-stage="safety"><strong>Safety Reviewer</strong><small></small></li>
+      </ol>
+      <p id="empty" class="card muted">Your lesson will appear here. Fill in the form above, or ask the agent team.</p>
+      <div id="lesson-body" hidden>
+        <div id="safety" class="safety" role="region" aria-label="Safety review"></div>
+        <div class="two">
+          <article id="plan" class="card"></article>
+          <article id="project" class="card"></article>
+        </div>
+        <div class="card"><h3>Free resources</h3><div id="resources" class="cards"></div></div>
+        <div class="card actions">
+          <label class="check"><input id="approve" type="checkbox"> I have reviewed this lesson and approve it for my class</label>
+          <div>
+            <button id="review-btn" type="button" class="secondary">Run safety check</button>
+            <button id="save-btn" type="button">Save to library</button>
+            <button id="undo-btn" type="button" class="secondary">Undo last change</button>
+            <button id="md-btn" type="button" class="secondary">Export Markdown</button>
+            <button id="print-btn" type="button" class="secondary">Print / PDF</button>
+            <button id="json-btn" type="button" class="secondary">Export JSON</button>
+            <button id="discard-btn" type="button" class="danger">Discard draft</button>
+          </div>
+        </div>
+      </div>
+      <p id="toast" role="status" aria-live="polite"></p>
+    </section>
+
+    
+
+    
+
+    
+  </main>
+
+  <footer>
+    <p>Classroom Commons is an open agentic website. <a href="agent-manifest.json">Agent manifest</a> · <a href="classroom_commons.network.json">Agent network</a></p>
+    <p>Safety screening is an aid, not a certification. Follow your school’s risk assessment policy.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:">
+  <meta name="description" content="Classroom Commons: design practical, safe, low-cost STEM lessons with a team of open AI agents.">
+  <title>STEM library — Classroom Commons</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="stem-library">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#main"><img src="favicon.svg" alt="" width="36" height="36"><span>Classroom<br><b>Commons</b></span></a>
+    <p class="sidebar-label">WORKSPACE</p>
+    <nav aria-label="Main">
+      <a class="nav-link" href="index.html" data-nav="Dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+      <a class="nav-link" href="lesson-creator.html" data-nav="Lesson creator"><span class="nav-icon">＋</span>Lesson creator</a>
+      <a class="nav-link" href="ai-team.html" data-nav="AI agent team"><span class="nav-icon">✳</span>AI agent team</a>
+      <a class="nav-link" href="my-lessons.html" data-nav="My lessons"><span class="nav-icon">▤</span>My lessons</a>
+      <a class="nav-link" href="assessment-studio.html" data-nav="Assessment Studio"><span class="nav-icon">✓</span>Assessment Studio</a>
+      <a class="nav-link" href="stem-library.html" data-nav="STEM library" aria-current="page"><span class="nav-icon">◫</span>STEM library</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="online-dot"></span><span>Local planner available</span><small>Free · No account required</small></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="page-heading">
+      <p class="eyebrow">CLASSROOM COMMONS WORKSPACE</p>
+      <h1>STEM Library</h1>
+      <p>Browse the free teaching resources and practical STEM project catalogue.</p>
+    <img class="heading-art" src="assets/stem-library.svg" alt="" aria-hidden="true" width="200" height="140" loading="eager">
+    </header>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <section id="commons" class="card" aria-labelledby="commons-h">
+      <div class="library-heading"><div><p class="eyebrow">OPEN TEACHING COLLECTION</p><h2 id="commons-h">STEM resources & projects</h2><p class="muted">Explore free learning resources and hands-on project ideas by subject and age group.</p></div><span class="count-pill">FREE CATALOGUE</span></div>
+      <div class="catalogue-block">
+        <div class="catalogue-title"><div><h3>Learning resources</h3><p class="muted">Simulations, lessons, curriculum and reference material.</p></div><span id="resource-count" class="count-pill">0 resources</span></div>
+        <div class="catalogue-filters" role="search" aria-label="Filter learning resources">
+          <label>Search resources<input id="resource-search" type="search" placeholder="Search title, publisher or topic" autocomplete="off"></label>
+          <label>Subject<select id="resource-subject"></select></label>
+          <label>Age group<select id="resource-age"></select></label>
+        </div>
+        <p id="resource-empty" class="empty-state" hidden>No resources match these filters.</p>
+        <div id="catalogue-resources" class="cards"></div>
+      </div>
+      <div class="catalogue-block">
+        <div class="catalogue-title"><div><h3>Project templates</h3><p class="muted">Hands-on activities with materials, steps and expected outcomes.</p></div><span id="project-count" class="count-pill">0 projects</span></div>
+        <div class="catalogue-filters" role="search" aria-label="Filter project templates">
+          <label>Search projects<input id="project-search" type="search" placeholder="Search project or material" autocomplete="off"></label>
+          <label>Subject<select id="project-subject"></select></label>
+          <label>Age group<select id="project-age"></select></label>
+        </div>
+        <p id="project-empty" class="empty-state" hidden>No projects match these filters.</p>
+        <div id="catalogue-projects" class="cards"></div>
+      </div>
+      <p class="catalogue-note">Original project content is CC BY 4.0. External resources retain their publishers’ terms. Resources are free to access; physical equipment may cost extra. Publishers may restrict automated checks or vary by network, so access notes are shown where a link could not be confirmed automatically.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Classroom Commons is an open agentic website. <a href="agent-manifest.json">Agent manifest</a> · <a href="classroom_commons.network.json">Agent network</a></p>
+    <p>Safety screening is an aid, not a certification. Follow your school’s risk assessment policy.</p>
+  </footer>
+</body>
+</html>
