@@ -47,6 +47,26 @@ test("cost counts only missing materials, per group", () => {
   assert.deepEqual(engine.estimateCost(["paper", "coins"], brief), { groups: 6, missing: ["coins"], total: 3 });
 });
 
+
+test("small-part materials always trigger explicit deterministic choking precautions", () => {
+  const project = engine.projectFromTemplate("paper-bridge");
+  const { brief: olderBrief } = engine.normaliseBrief({ ...INPUT, ageGroup: "8-10", materials: ["paper", "tape", "coins"] });
+  const older = engine.safetyReview(olderBrief, null, project);
+  const olderFinding = older.findings.find((f) => f.topic === "Small parts / choking risk");
+  assert.ok(olderFinding, "coins must trigger a specific finding for ages 8–10 too");
+  assert.equal(olderFinding.level, "caution");
+  assert.match(olderFinding.detail, /away from mouths/i);
+  assert.match(olderFinding.detail, /count every piece out and back in/i);
+  assert.match(olderFinding.detail, /adult control/i);
+
+  const { brief: youngerBrief } = engine.normaliseBrief({ ...INPUT, ageGroup: "5-7", materials: ["paper", "tape", "coins"] });
+  const younger = engine.safetyReview(youngerBrief, null, project);
+  const youngerFinding = younger.findings.find((f) => f.topic === "Small parts / choking risk");
+  assert.ok(youngerFinding);
+  assert.match(youngerFinding.detail, /replace these with larger counters/i);
+  assert.match(youngerFinding.detail, /direct adult control/i);
+});
+
 test("hazardous custom activities are blocked and cannot be approved", () => {
   const store = new LessonStore(null);
   store.setBrief(INPUT);
