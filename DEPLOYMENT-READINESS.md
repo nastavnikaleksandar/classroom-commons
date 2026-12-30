@@ -24,6 +24,16 @@ Status as of **30 December 2026**: the project is publicly published in the GitH
 - The public site uses HTTPS and the public manifest/network responses allow cross-origin reads.
 
 ### Interoperability and user experience
+- Independent public peer interoperability: **PASS** on 30 December 2026. A Playwright Chromium
+  session loaded the live MoveCo Express network from the separate origin
+  `https://gpaschercher-sudo.github.io/moveco-agentic-peer/moveco_dispatch`. A declined consent
+  blocked contact; after explicit test consent, Classroom Commons fetched the peer manifest and
+  network and executed `moveco_assistant`. The response identified its source as
+  `gpaschercher-sudo.github.io / moveco_dispatch / moveco_assistant`. The peer inherited the
+  caller-selected local Ollama router (`http://127.0.0.1:11434/v1`); no API key was sent to the
+  peer origin. The request was informational only and did not hold or change a booking. No browser
+  console or JavaScript errors occurred. This verifies a real cross-origin public peer call, not
+  independent third-party certification of the whole ecosystem.
 - A local two-origin peer interoperability smoke test passed previously: the caller displayed the peer origin and request, required visitor consent, and the peer used the caller-selected model router. No lesson draft was changed.
 - This is a local two-origin test, **not** an independent third-party public peer test.
 - Earlier targeted checks covered the six main pages, mobile layout, skip-link keyboard navigation, visible focus and the agent activity live log. These checks are not a WCAG certification.
@@ -47,12 +57,11 @@ The site is static and does not require a server-side build step. `.nojekyll` is
 ## Remaining work before contest submission
 
 1. Verify P2 with an authorized real-model conformance check; do not place any API key in the public repository or static site.
-2. Test calls from an independently deployed third-party agentic website, including visitor consent, action results and caller-router inheritance. Keep external peers disabled by default.
-3. Re-run the full browser QA on the public site after the final code changes.
-4. Capture clear screenshots of the working product and its agent workflow.
-5. Prepare a demonstration video **under two minutes**, showing the project running in a browser and including the entrant's own explanation. Upload it publicly to YouTube. The rules require the entrant to explain the project; they do not state that the entrant must appear on camera. Do not use unlicensed third-party trademarks, copyrighted music or other copyrighted material.
-6. Prepare a concise English project description that explains the real teacher problem, the five-agent workflow, the open-web implementation and what changed during the contest.
-7. Confirm judge access to the public site and materials. Submit only after the project owner explicitly approves the final submission.
+2. Re-run the full browser QA on the public site after the final code changes.
+3. Capture clear screenshots of the working product and its agent workflow.
+4. Prepare a demonstration video **under two minutes**, showing the project running in a browser and including the entrant's own explanation. Upload it publicly to YouTube. The rules require the entrant to explain the project; they do not state that the entrant must appear on camera. Do not use unlicensed third-party trademarks, copyrighted music or other copyrighted material.
+5. Prepare a concise English project description that explains the real teacher problem, the five-agent workflow, the open-web implementation and what changed during the contest.
+6. Confirm judge access to the public site and materials. Submit only after the project owner explicitly approves the final submission.
 
 ## Known limitations to disclose
 
