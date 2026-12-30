@@ -1,6 +1,6 @@
 # Classroom Commons — deployment readiness
 
-Status: **source published to the public GitHub repository; GitHub Pages workflow prepared; live deployment awaits the one-time Pages source setting**.
+Status: **published on GitHub Pages; required public endpoints verified over HTTPS**. Contest submission has not been made.
 
 ## Verified locally before publication
 
@@ -14,17 +14,20 @@ Status: **source published to the public GitHub repository; GitHub Pages workflo
 - 99 local HTML/manifest references checked; no missing local targets.
 - Secret-pattern scan found no candidate API keys or private keys.
 - Peer policy is closed by default (`allowed_peers: []`); outbound peer calls require explicit visitor consent.
-- Local two-origin interoperability smoke test passed previously. Public HTTPS and a live independent third-party peer remain unverified.
+- Local two-origin interoperability smoke test passed previously. A live independent third-party peer remains unverified.
 
 ## Public source and hosting
 
 - Public source repository: https://github.com/nastavnikaleksandar/classroom-commons
 - The full 94-file source tree and generated runtime bundle are published on `main`.
-- `.github/workflows/deploy-pages.yml` prepares the static site root and deploys it with GitHub Pages Actions.
-- One-time owner setting still required: repository Settings → Pages → Build and deployment → Source → **GitHub Actions**. After that, pushes to `main` deploy automatically.
-- Expected project URL: https://nastavnikaleksandar.github.io/classroom-commons/
+- Public application: https://nastavnikaleksandar.github.io/classroom-commons/
+- GitHub Actions deployment run #3 completed successfully after the repository Pages source was confirmed as **GitHub Actions**.
+- Live HTTP verification: homepage, three root manifests, both `/.well-known/` manifests, bridge page, generated runtime bundle, CSS, JS, and classroom hero SVG all returned HTTPS 200.
+- JSON manifests parsed successfully. Response content types were appropriate.
+- Every checked endpoint returned `Access-Control-Allow-Origin: *`.
+- Hidden `/.well-known/` files are present and publicly accessible.
 
-The site is static and requires no server-side build. The workflow preserves the root paths:
+The deployment workflow preserves the required root paths:
 
 - `/agent-manifest.json`
 - `/classroom_commons.network.json`
@@ -35,17 +38,14 @@ The site is static and requires no server-side build. The workflow preserves the
 
 ### HTTP headers and CORS
 
-GitHub Pages does not support custom response headers; its `_headers` file is not applied there. A request to a separate GitHub Pages site returned `Access-Control-Allow-Origin: *`, but the actual Classroom Commons deployment must be checked on every required endpoint before claiming interoperability. If custom header control is required, use Cloudflare Pages (free tier) or another static host that supports the existing `_headers` file.
+The live endpoints checked above currently return `Access-Control-Allow-Origin: *`. GitHub Pages does not provide user-configurable response headers; therefore this observed behavior should not be treated as a guarantee that arbitrary custom headers can be configured. Recheck the public endpoints after future hosting or configuration changes.
 
-## Required after the one-time Pages setting
+## Remaining pre-contest work
 
-1. Wait for the GitHub Pages Actions run to finish successfully.
-2. Verify the home page and all required manifest/bridge URLs return HTTPS 200.
-3. Verify response content types and CORS headers from an unrelated origin.
-4. Run the official Agentic Web conformance checker against the public URL with an authorized conformance key; never commit the key or put it in the static site.
-5. Test interoperability with an independently deployed third-party peer, including consent and caller-router inheritance.
-6. Prepare contest screenshots and the required short demo video. The participant must appear on camera and speak; the video must not be AI-generated.
-7. Write the final English contest description, verify public judge access, and submit only after an explicit owner decision.
+1. Run the official Agentic Web conformance checker against the public URL with an authorized conformance key; never commit the key or put it in the static site.
+2. Test interoperability with an independently deployed third-party peer, including consent and caller-router inheritance.
+3. Prepare contest screenshots and the required short demo video. The participant must appear on camera and speak; the video must not be AI-generated.
+4. Write the final English contest description, verify public judge access, and submit only after an explicit owner decision.
 
 ## Known limitations to disclose
 
