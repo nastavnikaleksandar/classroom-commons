@@ -6,6 +6,8 @@ Status: **published on GitHub Pages; public Stage 1 Agentic Web conformance chec
 
 - Agentic Web network build is current; `npm run validate` passes.
 - Five-agent lesson workflow and deterministic Assessment Studio action pass Chrome local-model E2E.
+- Additional real-model E2E passed on the local site at `http://127.0.0.1:8082/` using Ollama `qwen3:1.7b-tools` (no paid API or provider account). The isolated browser test approved seven write actions; all five deliverables were saved, three free resources attached, the five-question/12-point starter assessment generated, and final workflow verification returned complete with no missing deliverables. Browser JavaScript/console errors: none. The test took about 8.5 minutes on this CPU host; teacher review and lesson approval remain required.
+- Ollama CORS is allowlisted for the local QA origins. A browser security check from the public GitHub Pages origin to the local loopback API was blocked by Chrome's Local Network Access permission, so use the local app URL for this host's Ollama test; public visitors need their own supported provider/key.
 - Automated suite: 64/64 tests pass.
 - Six primary pages load with one H1 and a main landmark.
 - Mobile viewport: 390 px, no horizontal overflow on all six primary pages.
@@ -52,7 +54,7 @@ The live endpoints checked above currently return `Access-Control-Allow-Origin: 
 
 ## Remaining pre-contest work
 
-1. Test a real model-provider request with an authorized provider key; never commit the key or put it in the static site.
+1. If validating a hosted public provider path, test it with an authorized provider key; never commit the key or put it in the static site. Local real-model inference is verified separately with Ollama.
 2. Test interoperability with an independently deployed third-party peer, including consent and caller-router inheritance.
 3. Prepare contest screenshots and the required short demo video. The participant must appear on camera and speak; the video must not be AI-generated.
 4. Write the final English contest description, verify public judge access, and submit only after an explicit owner decision.
@@ -62,7 +64,7 @@ The live endpoints checked above currently return `Access-Control-Allow-Origin: 
 - The safety screen is rule-based, not a certified risk assessment.
 - Assessment questions and answer guidance are starter material and require teacher review.
 - Drafts and saved lesson library live in the visitor's browser, not an account-synchronized service.
-- The local five-agent browser test used a CPU-hosted Ollama model; public visitors must configure a supported model provider and key. Performance and free-tier limits vary by provider.
+- Local five-agent inference was verified with CPU-hosted Ollama; public visitors must configure a supported provider and key because a public site cannot assume access to the publisher's localhost model. Performance and free-tier limits vary by provider.
 
 ## Local validation command
 
