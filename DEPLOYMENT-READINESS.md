@@ -1,6 +1,6 @@
 # Classroom Commons — deployment readiness
 
-Status: **published on GitHub Pages; required public endpoints verified over HTTPS**. Contest submission has not been made.
+Status: **published on GitHub Pages; public Stage 1 Agentic Web conformance check PASS**. The real-provider request was skipped because no conformance API key was supplied. Contest submission has not been made.
 
 ## Verified locally before publication
 
@@ -19,22 +19,32 @@ Status: **published on GitHub Pages; required public endpoints verified over HTT
 ## Public source and hosting
 
 - Public source repository: https://github.com/nastavnikaleksandar/classroom-commons
-- The full 94-file source tree and generated runtime bundle are published on `main`.
 - Public application: https://nastavnikaleksandar.github.io/classroom-commons/
-- GitHub Actions deployment run #3 completed successfully after the repository Pages source was confirmed as **GitHub Actions**.
-- Live HTTP verification: homepage, three root manifests, both `/.well-known/` manifests, bridge page, generated runtime bundle, CSS, JS, and classroom hero SVG all returned HTTPS 200.
+- GitHub Actions deployment run #5 completed successfully.
+- A deployment omission was fixed: root `site.js` and `site-actions.js` are now included and checked by the Pages workflow. Before this fix the public home page could not mount the agent runtime.
+- Live HTTP verification: homepage, three root manifests, both `/.well-known/` manifests, bridge page, root bootstrap/action modules, runtime bundle, CSS, JS, and classroom hero SVG returned HTTPS 200.
 - JSON manifests parsed successfully. Response content types were appropriate.
 - Every checked endpoint returned `Access-Control-Allow-Origin: *`.
 - Hidden `/.well-known/` files are present and publicly accessible.
+- Public browser verification confirmed the agent runtime mounts, the API-key settings are visible, and the chat input/send controls are available.
 
-The deployment workflow preserves the required root paths:
+## Agentic Web Stage 1 conformance
 
-- `/agent-manifest.json`
-- `/classroom_commons.network.json`
-- `/agent-mcp.json`
-- `/.well-known/nsdeploy.json`
-- `/.well-known/nsdeploy-agent.json`
-- `/bridge/action-bridge.html`
+The official public checker was run against the live HTTPS URL after the deployment fix.
+
+- PASS: public manifest discovery and HTTPS.
+- PASS: manifest JSON, CORS, network declaration, router declaration and peer policy.
+- PASS: links manifest.
+- PASS: network JSON, CORS, parsing, resolved data, unique agents, front agent, instructions, tool references and grounded capability.
+- PASS: private-context policy, coded-tools declaration and public-file secret scan.
+- PASS: reference runtime loading.
+- PASS: P1 page runs its published network on a model; the checker supplied a stand-in key and scripted model responses.
+- PASS: P3 grounded capability and P5 partner-consent behavior.
+- PASS: P6 visitor key is sent only to the model router.
+- INFO: P2 real model acceptance was skipped because `CONFORMANCE_OTARI_API_KEY` was not supplied. This is not a real-provider integration test.
+- INFO: The checker did not reach every specialist agent, so it did not independently verify every specialist tool path.
+
+The check result was **PASS**, with the explicit real-model limitation above.
 
 ### HTTP headers and CORS
 
@@ -42,7 +52,7 @@ The live endpoints checked above currently return `Access-Control-Allow-Origin: 
 
 ## Remaining pre-contest work
 
-1. Run the official Agentic Web conformance checker against the public URL with an authorized conformance key; never commit the key or put it in the static site.
+1. Test a real model-provider request with an authorized provider key; never commit the key or put it in the static site.
 2. Test interoperability with an independently deployed third-party peer, including consent and caller-router inheritance.
 3. Prepare contest screenshots and the required short demo video. The participant must appear on camera and speak; the video must not be AI-generated.
 4. Write the final English contest description, verify public judge access, and submit only after an explicit owner decision.
@@ -52,7 +62,7 @@ The live endpoints checked above currently return `Access-Control-Allow-Origin: 
 - The safety screen is rule-based, not a certified risk assessment.
 - Assessment questions and answer guidance are starter material and require teacher review.
 - Drafts and saved lesson library live in the visitor's browser, not an account-synchronized service.
-- The live five-agent browser test used a local CPU-hosted Ollama model; performance varies by device.
+- The local five-agent browser test used a CPU-hosted Ollama model; public visitors must configure a supported model provider and key. Performance and free-tier limits vary by provider.
 
 ## Local validation command
 
