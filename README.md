@@ -26,12 +26,12 @@ A teacher enters age group, subject, materials, budget and learning objective, t
 | `lesson_designer` | Writes and saves the 5E lesson plan | `get_lesson`, `save_5e_plan` |
 | `resource_finder` | Finds and attaches free catalogue resources | `get_lesson`, `search_and_attach_resources` |
 | `project_builder` | Selects a suitable project or saves a custom activity | `get_lesson`, `build_best_project` or `save_custom_project` |
-| `safety_reviewer` | Checks age, risk, budget and time, then saves precautions | `get_lesson`, `review_and_save_safety` |
+| `safety_reviewer` | Checks age, small-part/choking and other hazards, budget and time, then saves precautions | `get_lesson`, `review_and_save_safety` |
 
 The coordinator must save the class brief before delegation, every specialist must complete its
 required save action, then Assessment Studio saves a deterministic starter draft. The coordinator
 verifies the 5E plan, resources, project, safety review and assessment before reporting success.
-Assessment answer guidance is a starting point, not subject-expert verification; teacher review is required.
+Assessment answer guidance is a starting point, not subject-expert verification; teacher review is required. The deterministic safety screen explicitly flags small parts (coins, clips, gravel, seeds and marbles), with stronger precautions for ages 5–7.
 Teacher-only actions (approval, library save, discard and delete) are not exposed to agents;
 irreversible teacher actions require an explicit confirmation.
 
@@ -157,7 +157,7 @@ variable is set; otherwise it skips that step.
 - Deployment preparation: `DEPLOYMENT-READINESS.md` records the static-host paths, CORS requirements,
   conformance steps, contest assets and known limitations. A static release-candidate archive is
   stored under `_backups/`; it excludes local backups, dependencies and the QA-only interop page.
-  The source code is now published in the public GitHub repository `nastavnikaleksandar/classroom-commons`. Public hosting deployment and contest submission have not been performed.
+  The source code is published in the public GitHub repository `nastavnikaleksandar/classroom-commons`; the live GitHub Pages site is https://nastavnikaleksandar.github.io/classroom-commons/. Contest submission has not been performed.
 - Two-origin peer interoperability smoke test: **PASS** in Chrome 159 using temporary loopback
   sites (`127.0.0.1:8084` caller and `127.0.0.1:8083` peer). The caller displayed the peer origin
   and request, required one-time visitor consent, and then fetched the peer manifest and network
@@ -165,9 +165,7 @@ variable is set; otherwise it skips that step.
   `PEER_NETWORK_EXECUTED`; trace evidence confirms both caller and peer used the caller-selected
   local `qwen3.5:2b-12k-2048` router (`127.0.0.1:11434`, `verifiedReal: true`). No lesson draft was
   changed. This validates local two-origin interoperability, not a public third-party deployment.
-- **Not yet verified:** public HTTPS deployment and interoperability with an independently deployed
-  third-party peer. The two-origin smoke test used temporary local sites and an isolated browser
-  profile; it is not a production deployment.
+- **Not yet verified:** interoperability with an independently deployed third-party peer. The two-origin smoke test used temporary local sites and an isolated browser profile; public HTTPS hosting is live, but that is not a substitute for an independent peer test.
 
 ## Deploy (free)
 
