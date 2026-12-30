@@ -157,8 +157,7 @@ variable is set; otherwise it skips that step.
 - Deployment preparation: `DEPLOYMENT-READINESS.md` records the static-host paths, CORS requirements,
   conformance steps, contest assets and known limitations. A static release-candidate archive is
   stored under `_backups/`; it excludes local backups, dependencies and the QA-only interop page.
-  This directory has no Git repository or remote configured; no public repository, deployment or
-  contest submission has been created.
+  The source code is now published in the public GitHub repository `nastavnikaleksandar/classroom-commons`. Public hosting deployment and contest submission have not been performed.
 - Two-origin peer interoperability smoke test: **PASS** in Chrome 159 using temporary loopback
   sites (`127.0.0.1:8084` caller and `127.0.0.1:8083` peer). The caller displayed the peer origin
   and request, required one-time visitor consent, and then fetched the peer manifest and network
