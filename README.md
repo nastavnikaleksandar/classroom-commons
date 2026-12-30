@@ -100,12 +100,12 @@ npm run serve -- --port 8081  # terminal 1; use a loopback port not occupied by 
 node "$AGENTIC_WEB/conformance/check_site.mjs" http://127.0.0.1:8081/ --local-site  # terminal 2 (Chrome)
 ```
 
-Automated test suite: **62/62 PASS** (29 December 2026).
+Automated test suite: **65/65 PASS** (30 December 2026).
 
 The conformance command makes one real model request only if a `CONFORMANCE_<PROVIDER>_API_KEY`
 variable is set; otherwise it skips that step.
 
-## Verification status (29 December 2026, official repo commit 4caf5d0)
+## Verification status (30 December 2026)
 
 - `AGENTIC_WEB=/path/to/agentic-web-upstream npm run validate`: **PASS**; official network build
   check is up to date and `npm test` is **47/47 PASS**. Tests cover all four specialist write actions,
@@ -130,14 +130,10 @@ variable is set; otherwise it skips that step.
 - The E2E run exposed three local-model argument-shape issues. Runtime normalization now strips
   invented assessment fields, restricts project selection to a valid template id, and converts
   malformed resource limits to a safe default. The activity feed now accurately says all five
-  deliverables are saved. The complete validation suite passes **64/64 tests**, and the generated
+  deliverables are saved. The complete validation suite passes **65/65 tests**, and the generated
   network is current. Assessment remains a deterministic starter draft, not subject-expert
   verification; teacher review is required.
-- Official conformance: **Stage 1 PASS** and Chrome page-run check **PASS** (Google Chrome 159,
-  local CORS-enabled server). P1 `page.runs`, P3 grounded capability, P5 partner consent and P6 key
-  routing all passed. P2 real-provider check was skipped because `CONFORMANCE_OTARI_API_KEY` was not
-  set; the separate browser-driven Qwen3.5/Ollama workflow above verifies a real local model. S2 HTTPS
-  is the expected warning for local HTTP; public deployment must use HTTPS.
+- Official conformance: **public Stage 1 PASS** and public Chrome scripted page-run **PASS** on 30 December 2026. The public run verified P1, P3, P5 and P6; P2 was skipped because no real-provider key was supplied to that public check. Separately, the official checker v1.0.0 was run against an isolated local copy configured with Groq: **overall PASS**, with P1, **P2**, P3, P5 and P6 passing. P2 made a real request to `api.groq.com` and received HTTP 200 using `openai/gpt-oss-120b`. **This P2 result applies to the isolated Groq-configured copy only**: the live public `agent-manifest.json` still points to Otari, so public P2 is not yet verified. The checker reported the expected S2 warning for the local HTTP test URL; the public deployment uses HTTPS.
 - Dashboard quick-start chat was checked in Chrome with a local mock router: key application did not
   reload the page and a real `/chat/completions` request reached the mock router.
 - Peer policy: external peers are closed by default (`allowed_peers: []`). To connect one, review
