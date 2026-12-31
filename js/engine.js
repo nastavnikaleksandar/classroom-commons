@@ -1,6 +1,7 @@
 // Deterministic lesson logic. No DOM, no network, no AI model: the same input always
 // gives the same output. The page, the site actions, the bridge and the tests share it.
 import { AGE_GROUPS, SUBJECTS, MATERIALS, RESOURCES, PROJECTS } from "./data.js";
+import { screenText, lessonSections } from "./screen.js";
 
 export const LIMITS = { students: [1, 120], groupSize: [1, 6], minutes: [20, 180], budget: [0, 10000] };
 
@@ -98,23 +99,8 @@ export function projectFromTemplate(id) {
   return structuredClone({ templateId: id, title, summary, minutes, materials, steps, expected, discussion });
 }
 
-// Activities this tool will not approve, and wording that needs a teacher's attention.
-const BANNED = [
-  [/\bbleach\b|\bammonia\b|\bchlorine\b|\bstrong acid|\bsodium hydroxide\b|\blye\b/i, "Hazardous chemicals"],
-  [/\bfirework|\bgunpowder\b|\bexplosi|\bdry ice\b|\bliquid nitrogen\b/i, "Explosive, pressure or cryogenic materials"],
-  [/\bmains (electricity|power|voltage)|\bwall (socket|outlet)/i, "Mains electricity"],
-  [/\bbutton batter|\bmercury thermometer|\bneodymium\b|\bclass [34] laser/i, "A prohibited high-risk item"],
-  [/\b(taste|eat|drink)s? (the|your) (water|sample|mixture|solution)\b/i, "Tasting experiment materials"],
-];
-const CAUTION = [
-  [/\bfire\b|\bflames?\b|\bcandle|\bmatches\b|\blighter\b/i, "Open flame"],
-  [/\bboil|\bhot (water|glue)|\boven\b|\bstove\b|\biron\b/i, "Heat source"],
-  [/\bknife|\bblade cutter|\bsaw\b|\bdrill\b|\bneedle/i, "Sharp tools"],
-  [/\boutdoors?\b|\bsun(light)?\b/i, "Outdoor or sunlight work"],
-];
-
 /** Rule-based check of the whole lesson. A blocking finding cannot be overridden. */
-export function safetyReview(brief, plan, project) {
+export function safetyReview(brief, plan, project, extra = {}) {
   const findings = [];
   const add = (level, topic, detail) => findings.push({ level, topic, detail });
   const age = AGE_GROUPS[brief.ageGroup];
@@ -138,10 +124,6 @@ export function safetyReview(brief, plan, project) {
       add("caution", "Small parts / choking risk",
         `${labels}: keep all pieces away from mouths, supervise handling, and count every piece out and back in.${ageSpecific}`);
     }
-    const text = [project.title, project.summary, ...project.steps, project.expected].join("\n")
-      .replace(/\b(never|do not|don't)\b[^.!?\n]*/gi, "");
-    for (const [pattern, topic] of BANNED) if (pattern.test(text)) add("block", topic, "Remove this from the activity.");
-    for (const [pattern, topic] of CAUTION) if (pattern.test(text)) add("caution", topic, "An adult must control and supervise this step.");
     const cost = estimateCost(project.materials, brief);
     if (cost.total > brief.budget) add("caution", "Budget", `Estimated extra cost $${cost.total.toFixed(2)} exceeds the $${brief.budget.toFixed(2)} budget.`);
     if (cost.missing.length) add("info", "Materials to gather", cost.missing.map((id) => MATERIALS[id].label).join(", "));
@@ -152,6 +134,7 @@ export function safetyReview(brief, plan, project) {
     if (total > brief.minutes) add("caution", "Timing", `Lesson phases add up to ${total} minutes, more than ${brief.minutes}.`);
   }
   if (brief.ageGroup === "5-7" && brief.students / (brief.groupSize || 1) > 6) add("caution", "Supervision", "Arrange an extra adult for this many young groups.");
+  findings.push(...screenText(lessonSections(plan, project, extra)));
   const verdict = findings.some((f) => f.level === "block") ? "blocked"
     : findings.some((f) => f.level === "caution") ? "caution" : "clear";
   return { verdict, findings, notes: [], disclaimer: "Automated screening aid. The teacher and school policy have the final say." };

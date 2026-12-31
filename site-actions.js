@@ -25,56 +25,62 @@ const BRIEF = {
 };
 
 
-/** Keep AI-authored custom activities aligned with the actual brief and its available materials. */
+/**
+ * Check an AI-written activity against the brief. The site never swaps in a different
+ * activity: it keeps the proposal, or refuses it with a reason the agent can act on.
+ */
 export function adaptCustomProjectForBrief(project, brief) {
-  const availableMaterials = (Array.isArray(brief?.materials) ? brief.materials : []).filter((id) => Object.hasOwn(MATERIALS, id));
-  const requestedMaterials = Array.isArray(project?.materials) ? project.materials : [];
-  const validMaterials = requestedMaterials.filter((id) => availableMaterials.includes(id));
-  const objective = String(brief?.objective || "").toLowerCase();
-  const content = [project?.title, project?.summary, ...(Array.isArray(project?.steps) ? project.steps : []), project?.expected].join(" ").toLowerCase();
-  const bridgeObjective = /\b(bridge|shape|strength|structure)\b/.test(objective);
-  const bridgeAligned = /\bbridge\b/.test(content) && /\b(shape|strength|fold|load)\b/.test(content);
-  const materialsMismatch = validMaterials.length !== requestedMaterials.length || validMaterials.length === 0;
-  const durationMismatch = !Number.isInteger(Number(project?.minutes)) || Number(project.minutes) > Number(brief?.minutes || 0);
-
-  if (bridgeObjective && (!bridgeAligned || materialsMismatch || durationMismatch)) {
-    if (!availableMaterials.length) return { ok: false, reason: "The teacher's brief has no usable catalogue materials for a safe custom activity." };
-    return {
-      ok: true, adjusted: true,
-      reason: "The model proposal did not match the bridge-shape objective or available materials; the site substituted a brief-aligned activity using only teacher-provided materials.",
-      project: {
-        title: "Paper Bridge Shape Test",
-        summary: "Teams compare a flat paper bridge with folded shapes and test how many coins each design can hold. The activity uses only materials already available to the class.",
-        minutes: Math.min(30, Number(brief.minutes) || 30),
-        materials: [...new Set(availableMaterials)],
-        steps: [
-          "Use two stable classroom supports to create a small gap.",
-          "Lay a flat sheet of paper across the gap and add coins one at a time; record the load.",
-          "Fold a second sheet into a beam or triangular shape and secure the fold with tape.",
-          "Repeat the coin test across the same gap, adding coins one at a time and stopping if the bridge becomes unstable.",
-          "Compare the loads and explain how the paper's shape changed its strength.",
-        ],
-        expected: "Folded or triangular paper shapes should support more coins than a flat sheet because the shape increases stiffness and distributes the load.",
-        discussion: ["Which shape supported the greatest load?", "How did you keep the comparison fair?"],
-      },
-    };
+  if (!brief) return { ok: false, reason: "Set the class brief before saving an activity." };
+  const materials = [...new Set(Array.isArray(project?.materials) ? project.materials : [])].filter((id) => Object.hasOwn(MATERIALS, id));
+  if (!materials.length) return { ok: false, reason: "List the catalogue materials the activity uses." };
+  const cost = engine.estimateCost(materials, brief);
+  if (cost.total > brief.budget) {
+    return { ok: false, reason: `The activity needs materials the teacher does not have (${cost.missing.map((id) => MATERIALS[id].label).join(", ")}), costing $${cost.total.toFixed(2)} against a $${brief.budget.toFixed(2)} budget. Rewrite the steps to use: ${brief.materials.map((id) => MATERIALS[id].label).join(", ") || "no purchased materials"}.` };
   }
+  const requested = Number(project?.minutes) || brief.minutes;
+  const minutes = Math.max(5, Math.min(requested, brief.minutes));
+  const adjusted = minutes !== requested;
+  return { ok: true, adjusted, reason: adjusted ? "The site shortened the activity to fit the lesson; check the steps still fit." : null, project: { ...project, minutes, materials } };
+}
 
-  if (!availableMaterials.length) return { ok: false, reason: "The teacher's brief has no usable catalogue materials for a safe custom activity." };
-  const normalized = {
-    ...project,
-    minutes: Math.max(5, Math.min(Number(project.minutes) || Number(brief.minutes) || 20, Number(brief.minutes) || 20)),
-    materials: validMaterials.length ? [...new Set(validMaterials)] : [...new Set(availableMaterials)],
-  };
-  return { ok: true, adjusted: materialsMismatch || durationMismatch, reason: materialsMismatch || durationMismatch ? "The site restricted the activity to the teacher's available materials and lesson duration." : null, project: normalized };
+const BANDS = Object.entries(AGE_GROUPS);
+const AGE_UNIT = "(?:years?|yrs?)[- ]?olds?";
+
+/** Map the ages a teacher wrote to one of the site's bands, or null when it must be asked. */
+function parseAge(source) {
+  const range = source.match(/\b(?:aged?|ages?|age group)\s*(?:of\s*)?(\d{1,2})\s*(?:-|–|—|to|and)\s*(\d{1,2})\b/i)
+    || source.match(new RegExp(`\\b(\\d{1,2})\\s*(?:-|–|—|to)\\s*(\\d{1,2})[- ]?${AGE_UNIT}`, "i"));
+  const single = source.match(new RegExp(`\\b(\\d{1,2})[- ]?${AGE_UNIT}`, "i")) || source.match(/\b(?:aged|age)\s+(\d{1,2})\b/i);
+  const year = source.match(/\byear\s+(\d{1,2})\b(?![- ]?olds?)/i);
+  const grade = source.match(/\bgrade\s+(\d{1,2})\b/i);
+  let low, high;
+  if (range) [low, high] = [Number(range[1]), Number(range[2])];
+  else if (single) low = high = Number(single[1]);
+  else if (year) [low, high] = [Number(year[1]) + 4, Number(year[1]) + 5];
+  else if (grade) [low, high] = [Number(grade[1]) + 5, Number(grade[1]) + 6];
+  else return { ageGroup: null };
+  if (low > high || low < 5 || high > 18) return { ageGroup: null };
+  const exact = BANDS.find(([, band]) => low >= band.min && high <= band.max);
+  if (exact) return { ageGroup: exact[0] };
+  // A short span across two bands takes the younger one, the stricter for safety.
+  if (high - low > 3) return { ageGroup: null };
+  const younger = BANDS.find(([, band]) => low >= band.min && low <= band.max);
+  return { ageGroup: younger[0], note: `Ages ${low}–${high} span two bands; ${younger[1].label.toLowerCase()} was used for safety. Change it if needed.` };
+}
+
+/** Catalogue materials the request says are available, leaving out ones it says are missing. */
+function parseMaterials(source) {
+  const escape = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const item = "(?!(?:we|but|so|and|or)\\b)[a-z-]+(?:\\s+(?!(?:we|but|so|and|or|are|is|have|has)\\b)[a-z-]+){0,2}";
+  const absent = new RegExp(`\\b(?:no|without|not any|don['’]t have|do not have|haven['’]t got|lack(?:ing)?|out of|except|avoid|cannot use|can['’]t use)\\s+(?:(?:any|the|a|an)\\s+)?${item}(?:(?:\\s*,\\s*|\\s+(?:or|nor|and)\\s+)${item})*`, "gi");
+  const available = source.replace(absent, " ");
+  return Object.keys(MATERIALS).filter((id) => [id, MATERIALS[id].label].some((name) => new RegExp(`\\b${escape(name)}\\b`, "i").test(available)));
 }
 
 /** Parse a teacher's plain-language brief into the site's validated fields. */
 export function parseBriefRequest(request) {
   const source = String(request || "").trim();
-  const ageMatch = source.match(/(?:pupils?|students?|children|learners?)?\s*(?:aged?|ages?|age group)\s*(?:of\s*)?(\d{1,2})\s*(?:-|–|—|to)\s*(\d{1,2})/i)
-    || source.match(/(\d{1,2})\s*(?:-|–|—)\s*(\d{1,2})\s*(?:year[- ]?olds?|yr[- ]?olds?)/i);
-  const ageGroup = ageMatch ? `${Number(ageMatch[1])}-${Number(ageMatch[2])}` : null;
+  const { ageGroup, note } = parseAge(source);
   const subjectMatch = source.match(/\bsubject\s*[:=]\s*([a-z &-]+)/i);
   let subject = null;
   if (subjectMatch) {
@@ -82,26 +88,30 @@ export function parseBriefRequest(request) {
     subject = Object.keys(SUBJECTS).find((key) => key === value || SUBJECTS[key].toLowerCase() === value) || null;
   }
   if (!subject) {
-    const hints = [
-      ["engineering", /\b(bridge|structure|design|build|mechanism|robot|circuit|prototype)\b/i],
-      ["physics", /\b(force|motion|energy|gravity|light|sound|electricity|magnet)\b/i],
-      ["biology", /\b(plant|animal|cell|ecosystem|photosynthesis|organism)\b/i],
-      ["chemistry", /\b(chemical|molecule|reaction|acid|mixture|element)\b/i],
-      ["computing", /\b(code|coding|programming|algorithm|computer|data)\b/i],
-      ["math", /\b(math|mathematics|geometry|fraction|algebra|number)\b/i],
-      ["earth", /\b(climate|weather|water cycle|rock|soil|planet|earth science)\b/i],
+    const named = [
+      ["physics", /\bphysics\b/i],
+      ["life", /\b(life science|biology)\b/i],
+      ["earth", /\b(earth science|earth (?:&|and) environment|environmental science|geography)\b/i],
+      ["engineering", /\bengineering\b/i],
+      ["computing", /\b(computing|computer science)\b/i],
+      ["math", /\b(math|maths|mathematics)\b/i],
     ];
-    subject = hints.find(([key, pattern]) => pattern.test(source))?.[0] || null;
+    const hints = [
+      ["engineering", /\b(bridge|structure|design|build|mechanism|robot|circuit|prototype)s?\b/i],
+      ["physics", /\b(force|motion|energy|gravity|light|sound|electricity|magnet)s?\b/i],
+      ["life", /\b(plant|animal|cell|ecosystem|photosynthesis|organism)s?\b/i],
+      ["computing", /\b(code|coding|programming|algorithm|computer|data)s?\b/i],
+      ["math", /\b(geometry|fraction|algebra|number)s?\b/i],
+      ["earth", /\b(climate|weather|water cycle|rock|soil|planet)s?\b/i],
+    ];
+    subject = [...named, ...hints].find(([, pattern]) => pattern.test(source))?.[0] || null;
   }
   const objectiveMatch = source.match(/\b(?:objective|learning goal|goal)\s*[:=]\s*([^.;\n]+)/i)
     || source.match(/\b(?:learn|learning)\s+(?:about|how|to)\s+([^.;\n]+)/i)
     || source.match(/\babout\s+([^.;\n]+)/i);
-  const objective = objectiveMatch?.[1]?.trim().replace(/[.?!]+$/, "") || null;
-  const escape = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const materials = Object.keys(MATERIALS).filter((id) => {
-    const label = MATERIALS[id]?.label || id;
-    return new RegExp(`\\b${escape(id)}\\b`, "i").test(source) || new RegExp(`\\b${escape(label)}\\b`, "i").test(source);
-  });
+  const verbMatch = objectiveMatch ? null : source.match(/\b(?:learn|explore|investigate|understand)\s+[^.;\n]+/i);
+  const objective = (objectiveMatch?.[1] || verbMatch?.[0])?.trim().replace(/[.?!]+$/, "") || null;
+  const materials = parseMaterials(source);
   const number = (pattern, fallback) => { const match = source.match(pattern); return match ? Number(match[1]) : fallback; };
   const students = number(/(\d+)\s*(?:students?|pupils?|learners?|children)\b/i, 24);
   const groupMatch = source.match(/groups?\s+of\s+(\d+)|\b(\d+)\s+per\s+group/i);
@@ -116,7 +126,7 @@ export function parseBriefRequest(request) {
   if (!SUBJECTS[subject]) missing.push("subject");
   if (!objective) missing.push("learning objective");
   if (missing.length) return { ok: false, needsInput: true, missing };
-  return { ok: true, brief: { ageGroup, subject, objective, materials, students, groupSize, minutes, budget } };
+  return { ok: true, brief: { ageGroup, subject, objective, materials, students, groupSize, minutes, budget }, notes: note ? [note] : [] };
 }
 
 /** Parse a simple 5E outline and let the site supply exact, validated phase timing. */
@@ -235,7 +245,7 @@ export function registerActions(actions) {
       if (!parsed.ok) return { needsInput: true, missing: parsed.missing };
       App.page.setBrief(parsed.brief);
       const state = App.page.getState();
-      return state.brief ? { saved: true, brief: state.brief, version: state.version } : { saved: false, reason: "The brief did not pass site validation." };
+      return state.brief ? { saved: true, brief: state.brief, version: state.version, notes: parsed.notes } : { saved: false, reason: "The brief did not pass site validation." };
     });
 
   add("generate_assessment", "write",
@@ -370,7 +380,7 @@ export function registerActions(actions) {
     }, ["title", "summary", "minutes", "materials", "steps", "expected"]), (args) => {
       const adapted = adaptCustomProjectForBrief(args, App.page.getState().brief);
       if (adapted.ok === false) return adapted;
-      const author = adapted.adjusted ? "Project Builder (AI; site-aligned fallback)" : "Project Builder (AI)";
+      const author = adapted.adjusted ? "Project Builder (AI; shortened by the site)" : "Project Builder (AI)";
       const saved = App.page.saveCustomProject(adapted.project, author);
       if (saved?.ok === false) return saved;
       return { saved: Boolean(saved?.project), project: saved?.project || null, version: saved?.version, adjusted: adapted.adjusted, reason: adapted.reason };

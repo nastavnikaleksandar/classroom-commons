@@ -65,7 +65,7 @@ The site is static and does not require a server-side build step. `.nojekyll` is
 
 ## Known limitations to disclose
 
-- The safety screen is rule-based, not a certified risk assessment. It deterministically flags coins, paper clips, gravel, seeds and marbles as small-part/choking risks, requires pieces to be kept away from mouths, supervised and counted in and out, and recommends larger substitutes plus direct adult control for ages 5–7. Teachers and school policy make the final decision.
+- The safety screen is rule-based, not a certified risk assessment. It reads the activity, lesson plan, objectives, discussion, assessment and reviewer notes, recognises explicit prohibitions ("do not use bleach") and flags other mentions of hazardous chemicals, flammable liquids near flames, exposed wiring, magnets and small objects. It can still miss phrasing it does not know, so the teacher must read the whole lesson. It deterministically flags coins, paper clips, gravel, seeds and marbles as small-part/choking risks, requires pieces to be kept away from mouths, supervised and counted in and out, and recommends larger substitutes plus direct adult control for ages 5–7. Teachers and school policy make the final decision.
 - Assessment questions and answer guidance are starter material and require teacher review.
 - Drafts and saved lessons live in the visitor's browser storage; there are no synchronized accounts.
 - Public visitors must configure a supported model/provider and their own key. The public Pages site cannot access a visitor's local Ollama service.

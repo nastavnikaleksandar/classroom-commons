@@ -938,7 +938,7 @@ export function buildVerifiedWorkflowSummary(results) {
   const projectLine = project?.selected?.title
     ? `STEM project: ${project.selected.title}${project.selected.withinBudget && project.selected.fitsTime ? " (fits budget and duration)" : " (check budget and duration)"}.`
     : project?.project?.title
-      ? `STEM project: ${project.project.title}${project.adjusted ? " (site-aligned to the teacher's objective and available materials)" : ""}.`
+      ? `STEM project: ${project.project.title}${project.adjusted ? " (shortened by the site to fit the lesson time)" : ""}.`
       : "STEM project saved.";
   const assessmentLine = `Assessment: ${assessment.questionCount || 5} starter questions, ${assessment.totalPoints || 12} points; teacher review required.`;
   const verdict = typeof safety?.verdict === "string" ? safety.verdict.toUpperCase() : "REVIEWED";

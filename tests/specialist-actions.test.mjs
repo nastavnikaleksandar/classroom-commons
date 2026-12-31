@@ -101,33 +101,28 @@ test("the simplified specialist actions save all four validated deliverables", a
   }
 });
 
-test("custom project adaptation enforces objective, available materials, duration and zero extra spend", () => {
-  const brief = { objective: "learn how shape affects bridge strength", materials: ["paper", "tape", "coins"], minutes: 40, budget: 0 };
-  const proposed = { title: "Simple Gravity Experiment", summary: "Drop objects to explore gravity.", minutes: 60, materials: ["paper", "tape", "coins", "computer", "eggs"], steps: ["Drop objects."], expected: "Objects fall." };
-  const result = adaptCustomProjectForBrief(proposed, brief);
-  assert.equal(result.ok, true);
-  assert.equal(result.adjusted, true);
-  assert.equal(result.project.title, "Paper Bridge Shape Test");
-  assert.deepEqual(result.project.materials, ["paper", "tape", "coins"]);
-  assert.ok(result.project.minutes <= brief.minutes);
-  assert.match(result.project.summary, /folded shapes/i);
-  assert.ok(result.project.steps.every((step) => typeof step === "string"));
+test("custom project adaptation never swaps the activity: it keeps, shortens or refuses", () => {
+  const brief = { objective: "learn how shape affects bridge strength", materials: ["paper", "tape", "coins"], students: 24, groupSize: 4, minutes: 40, budget: 0 };
+  const kept = adaptCustomProjectForBrief({ title: "Gravity drop", summary: "Drop objects.", minutes: 60, materials: ["paper", "tape"], steps: ["Drop objects."], expected: "Objects fall." }, brief);
+  assert.equal(kept.ok, true);
+  assert.equal(kept.project.title, "Gravity drop", "the AI's own activity is kept");
+  assert.equal(kept.project.minutes, 40);
+  assert.equal(kept.adjusted, true);
+  const refused = adaptCustomProjectForBrief({ title: "x", summary: "y", minutes: 20, materials: ["paper", "eggs"], steps: ["s"], expected: "e" }, brief);
+  assert.equal(refused.ok, false);
+  assert.match(refused.reason, /Raw eggs/);
+  assert.equal(adaptCustomProjectForBrief({ title: "x", summary: "y", minutes: 20, materials: [], steps: ["s"], expected: "e" }, brief).ok, false);
 });
 
-
-test("custom project action replaces an unrelated AI proposal with a transparent brief-aligned fallback", async () => {
+test("custom project action refuses an activity that needs materials the teacher lacks", async () => {
   const originalPage = App.page;
   const store = new LessonStore(memoryStorage());
   App.page = store;
   try {
-    store.setBrief({ ageGroup: "8-10", subject: "engineering", objective: "learn how shape affects bridge strength", materials: ["paper", "tape", "coins"], students: 24, groupSize: 4, minutes: 40, budget: 0 });
-    const action = createAction("save_custom_project");
-    const result = await action.execute({ title: "Simple Gravity Experiment", summary: "Drop objects to explore gravity.", minutes: 60, materials: ["paper", "tape", "coins", "computer", "eggs"], steps: ["Drop objects."], expected: "Objects fall." });
-    assert.equal(result.saved, true);
-    assert.equal(result.adjusted, true);
-    assert.equal(result.project.title, "Paper Bridge Shape Test");
-    assert.deepEqual(store.getState().project.materials, ["paper", "tape", "coins"]);
-    assert.equal(store.getState().authors.project, "Project Builder (AI; site-aligned fallback)");
+    store.setBrief({ ageGroup: "8-10", subject: "engineering", objective: "learn how shape affects bridge strength", materials: ["paper", "tape"], students: 24, groupSize: 4, minutes: 40, budget: 0 });
+    const result = await createAction("save_custom_project").execute({ title: "Egg drop", summary: "Drop eggs.", minutes: 30, materials: ["paper", "eggs"], steps: ["Drop."], expected: "Cracks." });
+    assert.equal(result.ok, false);
+    assert.equal(store.getState().project, null);
   } finally { App.page = originalPage; }
 });
 

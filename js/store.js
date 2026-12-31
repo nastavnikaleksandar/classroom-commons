@@ -21,8 +21,7 @@ export class LessonStore {
     // Never trust a stored draft's verdict: recompute it, keeping reviewer notes.
     if (this.draft.safety && this.draft.brief) {
       const notes = this.draft.safety.notes || [];
-      this.draft.safety = { ...engine.safetyReview(this.draft.brief, this.draft.plan, this.draft.project), notes };
-      if (this.draft.safety.verdict === "blocked") this.draft.approved = false;
+      this.rescreen();
     }
     this.snapshot = JSON.stringify(this.draft);
   }
@@ -38,9 +37,18 @@ export class LessonStore {
     } catch { /* private mode or full storage: keep working in memory */ }
   }
 
+  /** Recompute the verdict over all current text, keeping reviewer notes. */
+  rescreen() {
+    const { brief, plan, project, assessment } = this.draft;
+    const notes = this.draft.safety?.notes || [];
+    this.draft.safety = { ...engine.safetyReview(brief, plan, project, { assessment, notes }), notes };
+    if (this.draft.safety.verdict === "blocked") this.draft.approved = false;
+  }
+
   /** Record a change. Changing lesson content voids the safety review and approval. */
   commit({ voidReview = true } = {}) {
     if (voidReview) { this.draft.safety = null; this.draft.approved = false; }
+    else if (this.draft.safety) this.rescreen(); // edited assessments and notes are screened too
     this.version += 1;
     const next = JSON.stringify(this.draft);
     if (next !== this.snapshot) this.history = [...this.history, this.snapshot].slice(-20);
@@ -146,7 +154,8 @@ export class LessonStore {
     const missing = this.needBrief();
     if (missing) return missing;
     if (!this.draft.project) return refuse("Add a practical activity before the safety review.");
-    this.draft.safety = engine.safetyReview(this.draft.brief, this.draft.plan, this.draft.project);
+    this.draft.safety = null;
+    this.rescreen();
     this.draft.authors.safety = author;
     this.draft.approved = false;
     return this.commit({ voidReview: false });
