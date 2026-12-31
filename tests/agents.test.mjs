@@ -270,7 +270,7 @@ test("verified full-lesson summary is built only from saved receipts", () => {
   ]));
   assert.match(customSummary, /Paper Bridge Shape Test/);
   assert.match(customSummary, /Assessment: 5 starter questions/);
-  assert.match(customSummary, /site-aligned to the teacher's objective/);
+  assert.match(customSummary, /shortened by the site to fit the lesson time/);
 });
 
 test("deterministic assessment and project actions strip model-invented arguments", () => {
