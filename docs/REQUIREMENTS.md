@@ -8,7 +8,7 @@ Submission closes **Monday 11 January 2027, 8:00 am Pacific**. Changes are not a
 | Stage 1: conforming open agentic website | Official checker | PASS locally, scripted model only; re-run on the public URL with a real key |
 | Public URL | Static site | Done: https://nastavnikaleksandar.github.io/classroom-commons/ (GitHub Pages via Actions) |
 | Public `.json` agent network | `classroom_commons.network.json` + `agent-manifest.json` | Done |
-| Runtime that runs the network in the browser | `runtime/`, unchanged | Done |
+| Runtime that runs the network in the browser | `runtime/`, patched copy (see docs/COMPETITION-COMPLIANCE.md) | Done; deviation disclosed |
 | Interface to interact with the network | Chat and planner in `index.html` | Done |
 | LLM and key configuration (optional) | Runtime's AI model settings | Done |
 | Network interacts with the website or is callable | 20 site actions (2 irreversible: discard draft, delete saved lesson); 2 shared read actions | Done; two-origin interop recorded by the project owner (see docs/COMPETITION-COMPLIANCE.md) |
