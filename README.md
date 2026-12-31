@@ -100,7 +100,7 @@ npm run serve -- --port 8081  # terminal 1; use a loopback port not occupied by 
 node "$AGENTIC_WEB/conformance/check_site.mjs" http://127.0.0.1:8081/ --local-site  # terminal 2 (Chrome)
 ```
 
-Automated test suite: **65/65 PASS** (30 December 2026).
+Automated test suite: **72/72 PASS** on the `modernization` branch (31 December 2026; 65/65 on `main` before the safety fixes).
 
 The conformance command makes one real model request only if a `CONFORMANCE_<PROVIDER>_API_KEY`
 variable is set; otherwise it skips that step.
@@ -108,7 +108,7 @@ variable is set; otherwise it skips that step.
 ## Verification status (30 December 2026)
 
 - `AGENTIC_WEB=/path/to/agentic-web-upstream npm run validate`: **PASS**; official network build
-  check is up to date and `npm test` is **47/47 PASS**. Tests cover all four specialist write actions,
+  check is up to date and `npm test` passed (47 tests at that time; 72 now). Tests cover all four specialist write actions,
   compact model-facing tool schemas, local-model argument normalization, verified-summary fallback,
   saved-state validation, confirmations, peer policy and consent.
 - Browser checks: **PASS** for all five pages, active navigation, page-specific sections,
@@ -130,7 +130,7 @@ variable is set; otherwise it skips that step.
 - The E2E run exposed three local-model argument-shape issues. Runtime normalization now strips
   invented assessment fields, restricts project selection to a valid template id, and converts
   malformed resource limits to a safe default. The activity feed now accurately says all five
-  deliverables are saved. The complete validation suite passes **65/65 tests**, and the generated
+  deliverables are saved. The validation suite passed 65/65 tests at that time (72/72 now), and the generated
   network is current. Assessment remains a deterministic starter draft, not subject-expert
   verification; teacher review is required.
 - Official conformance: **public Stage 1 PASS** and public Chrome scripted page-run **PASS** on 30 December 2026. The public run verified P1, P3, P5 and P6; P2 was skipped because no real-provider key was supplied to that public check. Separately, the official checker v1.0.0 was run against an isolated local copy configured with Groq: **overall PASS**, with P1, **P2**, P3, P5 and P6 passing. P2 made a real request to `api.groq.com` and received HTTP 200 using `openai/gpt-oss-120b`. **This P2 result applies to the isolated Groq-configured copy only**: the live public `agent-manifest.json` still points to Otari, so public P2 is not yet verified. The checker reported the expected S2 warning for the local HTTP test URL; the public deployment uses HTTPS.
@@ -143,7 +143,7 @@ variable is set; otherwise it skips that step.
   when both caller and peer are loopback development origins. The network allows up to five minutes
   per request for CPU-hosted local models; the runtime enforces a hard 300-second maximum and
   defaults to 90 seconds on other sites.
-- Accessibility and responsive QA: all six primary pages were checked in Chrome. At a 390 px
+- Accessibility and responsive QA: all six primary pages (load, layout and console only; buttons and exports were not clicked in the 31 December audit) were checked in Chrome. At a 390 px
   mobile viewport there is no horizontal overflow; each page has one H1 and a main landmark.
   The skip link now moves keyboard focus to the main landmark with a visible focus outline, and
   the agent conversation is announced as a polite live log. 99 local HTML/manifest references
@@ -170,8 +170,10 @@ variable is set; otherwise it skips that step.
 
 ## Deploy (free)
 
-**GitHub Pages:** push this folder to a public repository, then Settings → Pages → Deploy from a
-branch → `main` / root. `.nojekyll` is included so `.well-known/` is published. GitHub Pages sends
+**GitHub Pages:** the site is published by the GitHub Actions workflow
+`.github/workflows/deploy-pages.yml`, which runs on every push to `main` (set Settings → Pages →
+Source → GitHub Actions). It copies only the files the site needs into the published folder.
+`.nojekyll` is included so `.well-known/` is published. GitHub Pages sends
 `Access-Control-Allow-Origin: *`. It cannot set custom headers, which only affects the unused
 coded-tool sandbox.
 
